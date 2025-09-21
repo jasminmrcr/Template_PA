@@ -1,0 +1,39 @@
+% main.tex
+
+\documentclass[12pt,a4paper]{article}
+%\usepackage{fancyhdr}
+%\pagestyle{fancy}
+%\fancyhead{}
+%\fancyhead[RO]{\thepage}
+%\fancyfoot{}
+\input{config.tex}
+
+
+\title{Titel der Arbeit}
+\author{Max Mustermann}
+\date{\today}
+
+\begin{document}
+\pagenumbering{Roman}
+\includepdf[pages=-]{Deckblatt.pdf}
+\include{00_eigenständigkeit}
+\input{1_Abstract}
+\input{2_Inhaltsverzeichnis}
+\include{3_Abkürzung}
+\include{4_Abbildungsverzeichnis}
+
+\parindent 0pt %keine Einrückung am Anfang eines Absatzes
+\pagenumbering{arabic}
+\include{5_Einleitung}
+
+\label{sec:Einleitung}
+\ref{sec:Einleitung}
+
+\pagenumbering{Roman}
+\setcounter{page}{20} 
+\include{13_Literaturverzeichnis}
+\include{14_Anhang}
+
+
+\end{document}
+

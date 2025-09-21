@@ -1,0 +1,85 @@
+% config.tex
+
+% config.tex
+
+% ---------- Encoding & language ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+
+% ---------- Page layout ----------
+\usepackage[left=2.5cm, right=3cm, top=2.5cm, bottom=2.5cm, includehead]{geometry} % Seitenränder
+
+% ---------- Line spacing ----------
+\usepackage{setspace}
+\linespread{1.25}  % 1,5-facher Zeilenabstand
+
+% ---------- Utilities ----------
+\usepackage{lipsum} % nur für Blindtext
+\usepackage{pdfpages}
+\usepackage{ellipsis} %Geht mit Apostrophen besser um
+\usepackage{verbatim} %erlaubt \begin{comment}
+\usepackage{csquotes} % Für ordentliche Anführungszeichen
+\usepackage{graphicx} %für Abbildungen
+\usepackage{float}
+\usepackage{xcolor}
+
+% ---------- Notes (ensure comment is loaded exactly once) ----------
+\usepackage{comment}
+\usepackage[most]{tcolorbox}
+\usepackage{ifthen}
+% Schalter: 1 = Notizen anzeigen, 0 = Notizen ausblenden
+\newcommand{\shownotes}{1}
+\ifthenelse{\shownotes=1}{
+    % Stil für sichtbare Notizen
+    \newtcolorbox{notiz}[1][]{
+        colback=yellow!15, colframe=black!50,
+        title=Notiz, fonttitle=\bfseries, #1
+    }
+}{
+    % Unsichtbare Umgebung, wenn Notizen ausgeschaltet sind
+    \newenvironment{notiz}[1][]{\expandafter\comment}{\expandafter\endcomment}
+    \usepackage{comment}
+}
+%\begin{notiz}
+%Hier steht meine interne Notiz.
+%\end{notiz}
+
+% ---------- Listings ---------- Code
+\usepackage{listings}
+\lstset{
+  language=XML,
+  numbers=left,
+  numberstyle=\tiny,
+  breaklines=true,
+  frame=single,
+  basicstyle=\ttfamily\footnotesize, % kleine Schrift in Monospace
+  keywordstyle=\color{blue},         % Schlagworte blau
+  stringstyle=\color{red},           % Strings rot
+  commentstyle=\color{green!50!black} % Kommentare grünlich
+}
+
+% ---------- Hyperlinks (load before biblatex) ----------
+\usepackage[
+ colorlinks=false,
+urlcolor=blue,
+linkcolor=black
+]{hyperref} % ändert das Erscheinen von links im Dokument
+
+% ---------- Bibliography ----------
+% Paket für Referenzen im Author-Jahr-Stil
+\usepackage[style=authoryear,backend=biber]{biblatex}
+\addbibresource{Literatur.bib}
+
+% ---------- Acronyms ----------
+\usepackage{acronym}
+
+% ---------- Cite helper ----------
+%\newcommand{\vglcite}[1]{(vgl. \cite{#1})}
+\newcommand{\vglcite}[1]{\parencite[vgl.][]{#1}}
+
+% ---------- Microtype ----------
+\usepackage[expansion=false]{microtype}   
+\emergencystretch=3em
+
+\usepackage{xurl} % bessere Zeilenumbrüche in \url
